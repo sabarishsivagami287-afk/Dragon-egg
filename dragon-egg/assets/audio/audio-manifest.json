@@ -1,0 +1,19 @@
+{
+  "engine": "WebAudioFantasySynthesizer",
+  "tracks": {
+    "bgm_fantasy": {
+      "description": "Ambient dark-purple fantasy harp & ethereal pad arpeggio",
+      "loop": true,
+      "tempoBpm": 84
+    }
+  },
+  "sfx": {
+    "click": "Soft crystalline rune chime",
+    "block": "Golden arcane shield deflection burst",
+    "crack": "Egg shell fracture warning thud",
+    "warning": "Low-time heartbeat chime",
+    "hatch": "Ascending dragon hatch fanfare",
+    "victory": "Royal fantasy victory chord progression",
+    "defeat": "Gentle descending twilight chord"
+  }
+}
