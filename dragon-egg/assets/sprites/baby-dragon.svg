@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" fill="none">
+  <defs>
+    <radialGradient id="dragonGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fde047" stop-opacity="0.55"/>
+      <stop offset="70%" stop-color="#a855f7" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#0f0720" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bodyGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fbbf24"/>
+      <stop offset="55%" stop-color="#f97316"/>
+      <stop offset="100%" stop-color="#7c3aed"/>
+    </linearGradient>
+  </defs>
+  <circle cx="90" cy="90" r="82" fill="url(#dragonGlow)"/>
+  <!-- Wings -->
+  <path d="M62 84 C32 58, 20 72, 26 98 C38 94, 48 96, 58 102 Z" fill="#c084fc" stroke="#fef08a" stroke-width="2"/>
+  <path d="M118 84 C148 58, 160 72, 154 98 C142 94, 132 96, 122 102 Z" fill="#c084fc" stroke="#fef08a" stroke-width="2"/>
+  <!-- Tail -->
+  <path d="M114 126 C138 134, 152 120, 144 108 C148 112, 156 108, 154 102 C144 104, 134 118, 114 118 Z" fill="#f59e0b" stroke="#fef08a" stroke-width="1.6"/>
+  <!-- Broken Egg Shell Base -->
+  <path d="M48 122 L62 110 L74 124 L90 112 L106 124 L118 110 L132 122 C130 144, 112 154, 90 154 C68 154, 50 144, 48 122 Z"
+        fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>
+  <!-- Baby Dragon Body & Head -->
+  <ellipse cx="90" cy="106" rx="26" ry="24" fill="url(#bodyGrad)" stroke="#fef08a" stroke-width="2"/>
+  <ellipse cx="90" cy="112" rx="15" ry="15" fill="#fde68a" opacity="0.85"/>
+  <circle cx="90" cy="70" r="24" fill="url(#bodyGrad)" stroke="#fef08a" stroke-width="2"/>
+  <!-- Horns -->
+  <path d="M74 52 L64 34 L80 46 Z" fill="#fef08a"/>
+  <path d="M106 52 L116 34 L100 46 Z" fill="#fef08a"/>
+  <!-- Cute Eyes -->
+  <circle cx="80" cy="68" r="5" fill="#1e1b4b"/>
+  <circle cx="100" cy="68" r="5" fill="#1e1b4b"/>
+  <circle cx="81.5" cy="66.5" r="1.8" fill="#ffffff"/>
+  <circle cx="101.5" cy="66.5" r="1.8" fill="#ffffff"/>
+  <!-- Smile & Cheeks -->
+  <circle cx="72" cy="76" r="3.5" fill="#fb7185" opacity="0.6"/>
+  <circle cx="108" cy="76" r="3.5" fill="#fb7185" opacity="0.6"/>
+  <path d="M84 78 Q90 84 96 78" stroke="#1e1b4b" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+  <!-- Sparkles -->
+  <path d="M40 42 L43 49 L50 52 L43 55 L40 62 L37 55 L30 52 L37 49 Z" fill="#fde047"/>
+  <path d="M142 38 L144 43 L149 45 L144 47 L142 52 L140 47 L135 45 L140 43 Z" fill="#fde047"/>
+</svg>

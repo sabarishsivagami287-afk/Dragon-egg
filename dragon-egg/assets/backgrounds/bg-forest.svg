@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#061626"/>
+      <stop offset="55%" stop-color="#0f2b3d"/>
+      <stop offset="100%" stop-color="#1b3a4b"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="540" fill="url(#sky3)"/>
+  <path d="M0 420 Q240 365 480 410 T960 390 L960 540 L0 540 Z" fill="#091d26"/>
+  <rect x="70" y="120" width="38" height="360" fill="#0c2630"/>
+  <rect x="850" y="90" width="44" height="390" fill="#0c2630"/>
+  <circle cx="280" cy="180" r="65" fill="#2dd4bf" opacity="0.08"/>
+  <circle cx="670" cy="150" r="75" fill="#a855f7" opacity="0.08"/>
+</svg>

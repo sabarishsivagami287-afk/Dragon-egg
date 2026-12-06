@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Dragon Egg — Fantasy 2D Protection Game</title>
+  <link rel="icon" type="image/svg+xml" href="assets/sprites/egg-emblem.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Ambient Fantasy Particle & Starfield Backdrop -->
+  <div class="ambient-backdrop" aria-hidden="true">
+    <div class="nebula nebula-1"></div>
+    <div class="nebula nebula-2"></div>
+    <div class="stars-layer"></div>
+    <div id="menu-particles" class="menu-particles"></div>
+  </div>
+
+  <div id="app" class="app-shell">
+    <!-- ==================== MAIN MENU SCREEN (PHASE 2) ==================== -->
+    <section id="screen-menu" class="screen screen-active" aria-label="Main Menu">
+      <div class="menu-card glass-panel">
+        <div class="menu-badge">FANTASY ARCANE SANCTUARY</div>
+
+        <div class="logo-wrap">
+          <img src="assets/images/dragon-egg-logo.svg" alt="Dragon Egg Emblem" class="hero-logo" />
+          <h1 class="game-title">DRAGON EGG</h1>
+          <p class="game-subtitle">Guard the enchanted dragon eggs against ancient hazards until they safely hatch.</p>
+        </div>
+
+        <div class="menu-stats-strip">
+          <div class="stat-pill">
+            <span class="stat-label">Best Score</span>
+            <span id="menu-best-score" class="stat-value">0</span>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-label">Progress</span>
+            <span id="menu-progress" class="stat-value">1 / 5 Realms</span>
+          </div>
+        </div>
+
+        <nav class="menu-actions" aria-label="Primary Menu Actions">
+          <button id="btn-play" class="btn btn-primary btn-lg">
+            <span class="btn-icon">&#9654;</span>
+            <span id="btn-play-label">Play Quest</span>
+          </button>
+          <div class="menu-row">
+            <button id="btn-levels" class="btn btn-secondary">
+              <span class="btn-icon">&#9733;</span>
+              <span>Select Level</span>
+            </button>
+            <button id="btn-how-to-play" class="btn btn-secondary">
+              <span class="btn-icon">&#10070;</span>
+              <span>How to Play</span>
+            </button>
+          </div>
+          <button id="btn-sound-settings" class="btn btn-ghost">
+            <span class="btn-icon">&#9835;</span>
+            <span>Sound Settings</span>
+          </button>
+        </nav>
+
+        <footer class="menu-footer">
+          <span>Controls: Mouse / Touch Drag or Arrow / WASD Keys</span>
+          <span>&bull;</span>
+          <span>Tab / 1-2 Switch Shields &bull; Q / E Tilt</span>
+        </footer>
+      </div>
+    </section>
+
+    <!-- ==================== LEVEL SELECTION SCREEN (PHASE 18) ==================== -->
+    <section id="screen-levels" class="screen" aria-label="Level Selection">
+      <div class="panel-container glass-panel">
+        <header class="panel-header">
+          <button id="btn-levels-back" class="btn btn-icon-only" title="Back to Main Menu" aria-label="Back to Main Menu">&#8592;</button>
+          <div>
+            <h2 class="panel-title">Choose Your Realm</h2>
+            <p class="panel-subtitle">Complete each realm to awaken the next guardian challenge.</p>
+          </div>
+          <div class="header-score-chip">
+            <span>Best Total:</span>
+            <strong id="levels-best-score">0</strong>
+          </div>
+        </header>
+
+        <div id="levels-grid" class="levels-grid">
+          <!-- Populated dynamically by script.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== GAMEPLAY SCREEN (PHASES 1, 3-15) ==================== -->
+    <section id="screen-game" class="screen" aria-label="Gameplay Arena">
+      <!-- Top In-Game HUD (PHASE 13) -->
+      <header class="game-hud glass-panel">
+        <div class="hud-group hud-left">
+          <div class="hud-item">
+            <span class="hud-label">Realm</span>
+            <span id="hud-level" class="hud-value">Lv 1: Starlit Meadow</span>
+          </div>
+          <div class="hud-item">
+            <span class="hud-label">Egg Status</span>
+            <span id="hud-egg-status" class="status-badge status-protected">Protected (100%)</span>
+          </div>
+        </div>
+
+        <div class="hud-group hud-center">
+          <div class="timer-box" id="hud-timer-box">
+            <span class="hud-label">Hatch Timer</span>
+            <span id="hud-timer" class="hud-timer-value">00:25</span>
+          </div>
+          <div class="progress-wrap" title="Hatching Progress">
+            <div class="progress-header">
+              <span>Hatch Progress</span>
+              <span id="hud-progress-pct">0%</span>
+            </div>
+            <div class="progress-track">
+              <div id="hud-progress-fill" class="progress-fill"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hud-group hud-right">
+          <div class="hud-item hud-score-item">
+            <span class="hud-label">Score</span>
+            <span id="hud-score" class="hud-value gold-text">0</span>
+          </div>
+          <button id="btn-hud-mute" class="btn btn-hud" title="Mute / Unmute Sound" aria-label="Toggle Sound">&#128266;</button>
+          <button id="btn-pause" class="btn btn-hud btn-pause-pill" title="Pause Game (Esc / P)" aria-label="Pause Game">&#10074;&#10074; Pause</button>
+        </div>
+      </header>
+
+      <!-- Canvas Stage -->
+      <div class="canvas-stage">
+        <canvas id="game-canvas" width="960" height="540" aria-label="Dragon Egg Game Scene"></canvas>
+
+        <!-- Dynamic Beginner / Timed Objective Banner inside Stage -->
+        <div id="stage-banner" class="stage-banner hidden" aria-live="polite"></div>
+
+        <!-- Level 1 Two-Step Tutorial Overlay (PHASE 7) -->
+        <div id="tutorial-steps" class="tutorial-steps hidden">
+          <div class="tutorial-title">Guardian Training</div>
+          <div id="tut-step-1" class="tut-step active">
+            <span class="tut-check">1</span>
+            <span>Move your <strong>Arcane Shield</strong> (drag with Mouse/Touch or use <strong>Arrows/WASD</strong>) above the Dragon Egg.</span>
+          </div>
+          <div id="tut-step-2" class="tut-step">
+            <span class="tut-check">2</span>
+            <span>Intercept falling embers &amp; hazards until the <strong>Hatch Timer</strong> completes!</span>
+          </div>
+        </div>
+
+        <!-- Touch / Mobile Shield Selector & Tilt Bar -->
+        <div id="controls-bar" class="controls-bar">
+          <span class="controls-hint" id="controls-hint-text">
+            Drag Shields with Mouse/Touch &bull; Move with WASD / Arrows &bull; Q/E Tilt &bull; Tab Switch Shield
+          </span>
+          <div class="quick-shield-controls">
+            <button id="btn-switch-shield" class="btn-mini hidden" type="button">Switch Shield (Tab)</button>
+            <button id="btn-tilt-left" class="btn-mini" type="button" title="Tilt Shield Left (Q)">&#8634; Tilt L</button>
+            <button id="btn-tilt-right" class="btn-mini" type="button" title="Tilt Shield Right (E)">Tilt R &#8635;</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== OVERLAYS & MODALS ==================== -->
+
+    <!-- Pause Modal -->
+    <div id="modal-pause" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="pause-title">
+      <div class="modal-card glass-panel">
+        <h2 id="pause-title" class="modal-title">Quest Paused</h2>
+        <p class="modal-desc">The sanctuary is suspended in time. Your dragon egg awaits.</p>
+        <div class="modal-actions">
+          <button id="btn-resume" class="btn btn-primary">Resume Quest</button>
+          <button id="btn-pause-restart" class="btn btn-secondary">Restart Level</button>
+          <button id="btn-pause-sound" class="btn btn-secondary">Sound Settings</button>
+          <button id="btn-pause-menu" class="btn btn-ghost">Main Menu</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Win Screen Modal (PHASE 17) -->
+    <div id="modal-win" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="win-title">
+      <div class="modal-card modal-win glass-panel">
+        <div class="win-dragon-stage">
+          <img src="assets/sprites/baby-dragon.svg" alt="Hatched Baby Dragon" class="baby-dragon-anim" />
+        </div>
+        <div class="result-badge badge-win">EGG SAFELY HATCHED!</div>
+        <h2 id="win-title" class="modal-title">Victory!</h2>
+        <p id="win-level-name" class="modal-desc">Level 1: Beginner Protection Completed</p>
+
+        <div class="score-breakdown">
+          <div class="score-row"><span>Protection Score</span><strong id="win-base-score">0</strong></div>
+          <div class="score-row"><span>Integrity &amp; Speed Bonus</span><strong id="win-bonus-score">0</strong></div>
+          <div class="score-row"><span>Realm Reward</span><strong id="win-reward-score">0</strong></div>
+          <div class="score-divider"></div>
+          <div class="score-row total"><span>Final Level Score</span><strong id="win-total-score">0</strong></div>
+          <div class="score-row best"><span>Personal Best</span><strong id="win-best-score">0</strong></div>
+        </div>
+
+        <div class="modal-actions">
+          <button id="btn-next-level" class="btn btn-primary">Next Level &#8594;</button>
+          <button id="btn-win-replay" class="btn btn-secondary">Replay Level</button>
+          <button id="btn-win-menu" class="btn btn-ghost">Main Menu</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Lose Screen Modal (PHASE 17) -->
+    <div id="modal-lose" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="lose-title">
+      <div class="modal-card modal-lose glass-panel">
+        <div class="result-badge badge-lose">PROTECTION BREACHED</div>
+        <h2 id="lose-title" class="modal-title">The Egg Shattered</h2>
+        <p id="lose-reason" class="modal-desc lose-reason-box">A falling hazard struck the dragon egg before it could hatch.</p>
+
+        <div class="score-breakdown">
+          <div class="score-row"><span>Level</span><strong id="lose-level-name">Level 1</strong></div>
+          <div class="score-row"><span>Survived Time</span><strong id="lose-survived">0s</strong></div>
+          <div class="score-row"><span>Score Earned</span><strong id="lose-score">0</strong></div>
+        </div>
+
+        <div class="modal-actions">
+          <button id="btn-restart-level" class="btn btn-primary">Restart Level</button>
+          <button id="btn-lose-levels" class="btn btn-secondary">Select Level</button>
+          <button id="btn-lose-menu" class="btn btn-ghost">Main Menu</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- How To Play Modal (PHASE 2 & 5) -->
+    <div id="modal-howto" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="howto-title">
+      <div class="modal-card modal-wide glass-panel">
+        <h2 id="howto-title" class="modal-title">Guardian's Handbook</h2>
+        <div class="howto-grid">
+          <div class="howto-card">
+            <h3>1. Objective</h3>
+            <p>Keep every Dragon Egg intact until the Hatch Timer reaches <strong>00:00</strong>. Watch the egg glow, crack on damage, and hatch when safe!</p>
+          </div>
+          <div class="howto-card">
+            <h3>2. Mouse &amp; Touch</h3>
+            <p>Click or touch and <strong>drag any Arcane Shield</strong> directly in front of incoming embers, icicles, and shadow wisps to shatter them.</p>
+          </div>
+          <div class="howto-card">
+            <h3>3. Keyboard Controls</h3>
+            <p>Use <strong>Arrow Keys</strong> or <strong>WASD</strong> to move the active shield, <strong>Q / E</strong> to tilt its deflection angle, and <strong>Tab</strong> or <strong>1 / 2</strong> to switch shields.</p>
+          </div>
+          <div class="howto-card">
+            <h3>4. Realms &amp; Obstacles</h3>
+            <p>Use <strong>static rocks</strong> and <strong>moving platforms</strong> to funnel hazards, and watch for <strong>environmental barriers</strong> and timed surges in higher realms.</p>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button id="btn-howto-close" class="btn btn-primary">Got It, Ready to Guard!</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sound Settings Modal (PHASE 2 & 16) -->
+    <div id="modal-sound" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="sound-title">
+      <div class="modal-card glass-panel">
+        <h2 id="sound-title" class="modal-title">Sound Sanctuary</h2>
+        <div class="sound-controls">
+          <label class="toggle-row">
+            <span>Master Audio</span>
+            <button id="btn-sound-toggle" class="toggle-pill on" type="button">Enabled</button>
+          </label>
+          <label class="slider-row">
+            <span>Music Volume</span>
+            <input id="slider-music" type="range" min="0" max="100" value="55" />
+          </label>
+          <label class="slider-row">
+            <span>Effects Volume</span>
+            <input id="slider-sfx" type="range" min="0" max="100" value="80" />
+          </label>
+        </div>
+        <div class="modal-actions">
+          <button id="btn-sound-close" class="btn btn-primary">Save &amp; Close</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Level Transition Curtain (PHASE 16) -->
+    <div id="transition-overlay" class="transition-overlay hidden" aria-hidden="true">
+      <div class="transition-inner">
+        <div class="transition-rune">&#10022;</div>
+        <h2 id="transition-title">Entering Realm</h2>
+        <p id="transition-subtitle">Prepare your shields...</p>
+      </div>
+    </div>
+  </div>
+
+  <script defer src="script.js"></script>
+</body>
+</html>

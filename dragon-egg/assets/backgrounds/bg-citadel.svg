@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky5" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0c0424"/>
+      <stop offset="50%" stop-color="#271054"/>
+      <stop offset="100%" stop-color="#4c155e"/>
+    </linearGradient>
+    <radialGradient id="portal" cx="50%" cy="34%" r="35%">
+      <stop offset="0%" stop-color="#fde047" stop-opacity="0.35"/>
+      <stop offset="55%" stop-color="#a855f7" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#0c0424" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="960" height="540" fill="url(#sky5)"/>
+  <circle cx="480" cy="185" r="220" fill="url(#portal)"/>
+  <path d="M0 445 L960 445 L960 540 L0 540 Z" fill="#14072c"/>
+</svg>

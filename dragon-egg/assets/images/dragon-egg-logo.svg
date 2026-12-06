@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 140" fill="none">
+  <defs>
+    <radialGradient id="aura" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffd86b" stop-opacity="0.55"/>
+      <stop offset="60%" stop-color="#9d4edd" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#140c2e" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="eggGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffe082"/>
+      <stop offset="45%" stop-color="#d97706"/>
+      <stop offset="100%" stop-color="#6d28d9"/>
+    </linearGradient>
+    <linearGradient id="wingGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fde68a"/>
+      <stop offset="55%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#7c3aed"/>
+    </linearGradient>
+    <filter id="glow" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <ellipse cx="180" cy="70" rx="150" ry="62" fill="url(#aura)"/>
+
+  <!-- Left Dragon Wing -->
+  <path d="M142 74 C105 40, 62 32, 34 44 C56 54, 62 66, 46 76 C70 76, 82 84, 72 96 C96 88, 114 90, 138 92 Z"
+        fill="url(#wingGrad)" stroke="#fef08a" stroke-width="1.8" opacity="0.92" filter="url(#glow)"/>
+  <path d="M138 76 L62 50 M136 82 L76 74 M137 88 L92 90" stroke="#4c1d95" stroke-width="1.4" opacity="0.65"/>
+
+  <!-- Right Dragon Wing -->
+  <path d="M218 74 C255 40, 298 32, 326 44 C304 54, 298 66, 314 76 C290 76, 278 84, 288 96 C264 88, 246 90, 222 92 Z"
+        fill="url(#wingGrad)" stroke="#fef08a" stroke-width="1.8" opacity="0.92" filter="url(#glow)"/>
+  <path d="M222 76 L298 50 M224 82 L284 74 M223 88 L268 90" stroke="#4c1d95" stroke-width="1.4" opacity="0.65"/>
+
+  <!-- Ornate Nest Ring -->
+  <ellipse cx="180" cy="108" rx="44" ry="12" fill="#2e1065" stroke="#fbbf24" stroke-width="2"/>
+  <ellipse cx="180" cy="105" rx="34" ry="8" fill="#4c1d95" stroke="#fde68a" stroke-width="1.2" opacity="0.8"/>
+
+  <!-- Central Dragon Egg -->
+  <path d="M180 22 C204 22, 218 54, 216 80 C214 102, 199 112, 180 112 C161 112, 146 102, 144 80 C142 54, 156 22, 180 22 Z"
+        fill="url(#eggGrad)" stroke="#fef08a" stroke-width="2.4" filter="url(#glow)"/>
+
+  <!-- Dragon Scales & Runes on Egg -->
+  <path d="M160 54 Q170 62 180 54 Q190 62 200 54" stroke="#fde68a" stroke-width="1.8" fill="none" opacity="0.85"/>
+  <path d="M153 72 Q166 82 180 72 Q194 82 207 72" stroke="#fde68a" stroke-width="1.8" fill="none" opacity="0.85"/>
+  <path d="M158 90 Q170 98 180 90 Q190 98 202 90" stroke="#fef08a" stroke-width="1.5" fill="none" opacity="0.7"/>
+  <ellipse cx="168" cy="46" rx="6" ry="12" transform="rotate(-18 168 46)" fill="#fffbeb" opacity="0.45"/>
+
+  <!-- Sparkles -->
+  <path d="M98 30 L101 38 L109 41 L101 44 L98 52 L95 44 L87 41 L95 38 Z" fill="#fde047"/>
+  <path d="M264 26 L266 32 L272 34 L266 36 L264 42 L262 36 L256 34 L262 32 Z" fill="#e9d5ff"/>
+  <circle cx="132" cy="24" r="2.5" fill="#fef08a"/>
+  <circle cx="234" cy="22" r="2.5" fill="#fef08a"/>
+</svg>
